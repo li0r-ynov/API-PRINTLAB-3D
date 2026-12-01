@@ -51,8 +51,14 @@ func get(endpoint string, dest any) error {
 	return nil
 }
 
-func GetBrands() (models.BrandResponse, error) {
-	var brands models.BrandResponse
+func GetBrands() (models.Brands, error) {
+	var brands models.Brands
 	err := get(fmt.Sprintf("%s/api/v1/brands/index.json", baseURL), &brands)
 	return brands, err
+}
+
+func GetBrandsDetail(brandID string) (models.BrandDetail, error) {
+	var brandsDetail models.BrandDetail
+	err := get(fmt.Sprintf("%s/api/v1/brands/%s/index.json", baseURL, brandID), &brandsDetail)
+	return brandsDetail, err
 }
