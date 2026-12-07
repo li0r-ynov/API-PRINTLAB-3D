@@ -6,5 +6,6 @@ type BrandDetail struct {
 	Slug          string `json:"slug"`
 	Origin        string `json:"origin"`
 	MaterialCount int    `json:"material_count"`
+	Path          string `json:"path"`
 	LogoSlug      string `json:"logo_slug"`
 }

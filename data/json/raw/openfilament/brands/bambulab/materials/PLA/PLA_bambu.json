@@ -1,18 +1,5 @@
 {
-    "uuid": "5e0ff545-c54e-4cb2-bfb2-14b9e18a4d21",
     "material": "PLA",
-    "default_slicer_settings": {
-        "bambustudio": {
-            "profile_name": "Bambu PLA Basic"
-        },
-        "orcaslicer": {
-            "profile_name": "Bambu PLA Basic"
-        }
-    },
-    "id": "2c3d268f-2e94-5fdd-b6e8-692daa32fceb",
-    "brand_id": "1547b0a0-39fc-5114-bb7b-a6dfc2013bf7",
-    "slug": "PLA",
-    "material_class": "FFF",
     "filaments": [
         {
             "id": "d7179f83-3797-5d25-864e-6c8da175c24d",

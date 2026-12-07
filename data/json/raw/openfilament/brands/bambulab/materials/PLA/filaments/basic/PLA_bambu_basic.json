@@ -1,6 +1,4 @@
 {
-    "uuid": "7aaea8e5-c6c2-4858-87b3-7d2c64aa9bdd",
-    "id": "ce414bd4-ea08-58c5-97f0-0396d2aedb47",
     "name": "PLA Basic",
     "diameter_tolerance": 0.03,
     "density": 1.24,
@@ -13,37 +11,6 @@
     "max_fan_speed": 100,
     "dry_temperature": 50,
     "dry_time": 8,
-    "data_sheet_url": "https://cdn.shopify.com/s/files/1/0584/7236/6216/files/Bambu_PLA_Basic_Technical_Data_Sheet_bf3411ce-be39-4db7-9669-1b4671d2196b.pdf?v=1734060943",
-    "safety_sheet_url": "https://cdn.shopify.com/s/files/1/0584/7236/6216/files/Bambu_PLA_Basic_MSDS.pdf",
-    "slicer_settings": {
-        "bambustudio": {
-            "generic_id": "GFL99",
-            "id": "GFA00",
-            "profile_name": "Bambu PLA Basic"
-        },
-        "orcaslicer": {
-            "generic_id": "OFDSrzZ8",
-            "id": "OFoiVqVM",
-            "profile_name": "Bambu PLA Basic"
-        },
-        "elegooslicer": {
-            "generic_id": "GFL99",
-            "id": "GFA00",
-            "profile_name": "Bambu PLA Basic"
-        },
-        "crealityprint": {
-            "generic_id": "GFL99",
-            "id": "GFA00",
-            "profile_name": "Bambu PLA Basic"
-        },
-        "anycubicslicer": {
-            "generic_id": "GFL99",
-            "id": "GFA00",
-            "profile_name": "Bambu PLA Basic"
-        }
-    },
-    "brand_id": "1547b0a0-39fc-5114-bb7b-a6dfc2013bf7",
-    "material_id": "2c3d268f-2e94-5fdd-b6e8-692daa32fceb",
     "slug": "basic",
     "material": "PLA",
     "discontinued": false,
