@@ -1,12 +1,11 @@
 package models
 
-type Variants struct {
+type VariantMaterial struct {
 	Name         string  `json:"name"`
 	ColorHex     string  `json:"color_hex"`
 	Slug         string  `json:"slug"`
 	Discontinued bool    `json:"discontinued"`
 	Sizes        []Sizes `json:"sizes"`
-	Path         string  `json:"path"`
 }
 
 type Sizes struct {

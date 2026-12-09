@@ -16,5 +16,12 @@ type MatiereBasic struct {
 	Slug               string     `json:"slug"`
 	Material           string     `json:"material"`
 	Discontinued       bool       `json:"discontinued"`
-	Variants           []Variants `json:"variants"`
+	Variants           []VariantName `json:"variants"`
+}
+
+type VariantName struct {
+	Name      string `json:"name"`
+	ColorHex  string `json:"color_hex"`
+	Slug      string `json:"slug"`
+	SizeCount int    `json:"size_count"`
 }
