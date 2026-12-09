@@ -16,8 +16,10 @@ func MainRouter() *http.ServeMux {
 	// L'accueil redirige vers la liste des marques (redirection permanente)
 	mux.Handle("GET /{$}", http.RedirectHandler("/brands", http.StatusMovedPermanently))
 
-	filamentRoutes(mux)
-
+	MarquesRoutes(mux)
+	ComparateurRoutes(mux)
+	MarquesRoutes(mux)
+	CatalogueRoutes(mux)
 	mux.HandleFunc("/", controllers.NotFound)
 	return mux
 }
