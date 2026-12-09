@@ -1,6 +1,6 @@
 package models
 
-type MatiereBasic struct {
+type MaterialBasic struct {
 	Name               string     `json:"name"`
 	DiameterTolerance  float64    `json:"diameter_tolerance"`
 	Density            float64    `json:"density"`

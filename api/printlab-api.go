@@ -57,8 +57,8 @@ func GetBrands() (models.Brands, error) {
 	return brands, err
 }
 
-func GetBrandsDetail(brandPath string) (models.BrandDetailResponse, error) {
-	var brandsDetail models.BrandDetailResponse
+func GetBrandsDetail(brandPath string) (models.BrandDetail, error) {
+	var brandsDetail models.BrandDetail
 	err := get(fmt.Sprintf("/api/v1/brands/%s", brandPath), &brandsDetail)
 	return brandsDetail, err
 }

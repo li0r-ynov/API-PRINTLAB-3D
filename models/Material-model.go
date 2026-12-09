@@ -1,6 +1,6 @@
 package models
 
-type Matiere struct {
+type Material struct {
 	Filaments []Filament `json:"filaments"`
 }
 
