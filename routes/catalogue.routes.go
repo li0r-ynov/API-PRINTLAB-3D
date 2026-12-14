@@ -2,6 +2,7 @@ package routes
 
 import (
 	"net/http"
+	"printlab/controllers"
 )
 
 func CatalogueRoutes(mux *http.ServeMux) {

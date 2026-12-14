@@ -51,14 +51,32 @@ func get(endpoint string, dest any) error {
 	return nil
 }
 
-func GetBrands() (models.Brands, error) {
+func GetAllBrands() (models.Brands, error) {
 	var brands models.Brands
 	err := get("/api/v1/brands/index.json", &brands)
 	return brands, err
 }
 
 func GetBrandsDetail(brandPath string) (models.BrandDetail, error) {
-	var brandsDetail models.BrandDetail
-	err := get(fmt.Sprintf("/api/v1/brands/%s", brandPath), &brandsDetail)
-	return brandsDetail, err
+	var brandsName models.BrandDetail
+	err := get(fmt.Sprintf("/api/v1/brands/%s/index.json", brandPath), &brandsName)
+	return brandsName, err
+}
+
+func GetFilamentDetailByBrands(brandPath string, materialPath string) (models.Material, error) {
+	var materialType models.Material
+	err := get(fmt.Sprintf("/api/v1/brands/%s/materials/%s/index.json", brandPath, materialPath), &materialType)
+	return materialType, err
+}
+
+func GetFilamentDetailByBrandsByType(brandPath string, materialPath string, filamentPath string) (models.MaterialBasic, error) {
+	var filamentType models.MaterialBasic
+	err := get(fmt.Sprintf("/api/v1/brands/%s/materials/%s/filaments/%s/index.json", brandPath, materialPath, filamentPath), &filamentType)
+	return filamentType, err
+}
+
+func GetFilamentDetailByBrandsByTypeByVariant(brandPath string, materialPath string, filamentPath string, variantPath string) (models.VariantMaterial, error) {
+	var variantType models.VariantMaterial
+	err := get(fmt.Sprintf("/api/v1/brands/%s/materials/%s/filaments/%s/variants/%s.json", brandPath, materialPath, filamentPath, variantPath), &variantType)
+	return variantType, err
 }
