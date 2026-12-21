@@ -1,15 +1,16 @@
 package controllers
 
 import (
-	"errors"
-	"log"
 	"net/http"
-	"strings"
 	"printlab/helpers"
-	"printlab/models"
 	"printlab/services"
 )
 
-func Catalogue(w http.ResponseWriter, r *http.Request){
-
+func Catalogue(w http.ResponseWriter, r *http.Request) {
+	brands, err := services.GetBrands()
+	if err != nil {
+		helpers.RenderError(w, http.StatusInternalServerError, "Erreur interne du serveur")
+		return 
+	}
+	helpers.Render(w, http.StatusOK, "catalogue", brands)
 }

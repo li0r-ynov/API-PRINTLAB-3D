@@ -8,9 +8,8 @@ import (
 	"time"
 )
 
-var (
-	baseURL = "https://api.openfilamentdatabase.org"
-)
+const baseURL = "https://api.openfilamentdatabase.org"
+
 
 var client = &http.Client{
 	Timeout: 5 * time.Second,
@@ -53,10 +52,35 @@ func get(endpoint string, dest any) error {
 
 func GetAllBrands() (models.Brands, error) {
 	var brands models.Brands
+
 	err := get("/api/v1/brands/index.json", &brands)
-	return brands, err
+	if err != nil {
+		return brands, err
+	}
+
+	fmt.Printf("BRANDS : %+v\n", brands)
+
+	return brands, nil
 }
 
+func GetAllFilaments() ([]models.Filament, error) {
+	var filaments []models.Filament
+
+	brands, err := GetAllBrands()
+	if err != nil {
+		return nil, err
+	}
+
+	for _, brand := range brands.Brands {
+		brandDetail, err := GetBrandsDetail(brand.Slug)
+		fmt.Printf("%+v\n", brandDetail)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	return filaments, nil
+}
 func GetBrandsDetail(brandPath string) (models.BrandDetail, error) {
 	var brandsName models.BrandDetail
 	err := get(fmt.Sprintf("/api/v1/brands/%s/index.json", brandPath), &brandsName)

@@ -8,6 +8,6 @@ type Filament struct {
 	ID       string `json:"id"`
 	Name     string `json:"name"`
 	Slug     string `json:"slug"`
-	Variants int    `json:"variants"`
+	Variants int    `json:"variant_count"`
 	Path     string `json:"path"`
 }
