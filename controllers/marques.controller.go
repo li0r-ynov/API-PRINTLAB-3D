@@ -4,10 +4,6 @@ import (
 	"net/http"
 )
 
-func ListBrands(w http.ResponseWriter, r *http.Request) {
-
-}
-
 func ShowBrands(w http.ResponseWriter, r *http.Request) {
 
 }
