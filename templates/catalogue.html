@@ -1,0 +1,17 @@
+{{define "catalogue"}}
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catalogue Printlab</title>
+  </head>
+  <body>
+    <h1>Catalogue des marques</h1>
+    <h2>Nombre de marques : {{.Count}}</h2>
+    {{range .Brands}}
+    <h3>{{.Name}}</h3>
+    {{end}}
+  </body>
+</html>
+{{end}}
