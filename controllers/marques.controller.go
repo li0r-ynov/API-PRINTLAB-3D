@@ -1,21 +1,33 @@
-package controllers
+﻿package controllers
 
 import (
+	"errors"
 	"net/http"
+	"printlab/helpers"
+	"printlab/models"
+	"printlab/services"
 )
 
+// ListBrands affiche la fiche de la marque dont le slug est dans l'URL.
 func ListBrands(w http.ResponseWriter, r *http.Request) {
+	slug := r.PathValue("slug")
+	brand, err := services.GetBrandsDetail(slug)
+	if errors.Is(err, models.ErrNotFound) {
+		helpers.RenderError(w, http.StatusNotFound, "Cette marque est introuvable.")
+		return
+	}
+	if err != nil {
+		helpers.RenderError(w, http.StatusInternalServerError, "Impossible de charger cette marque.")
+		return
+	}
 
+	helpers.Render(w, http.StatusOK, "marque", brand)
 }
 
-func ListMaterials(w http.ResponseWriter, r *http.Request) {
+func ListMaterials(w http.ResponseWriter, r *http.Request) {}
 
-}
+func ListMaterialsFilaments(w http.ResponseWriter, r *http.Request) {}
 
-func ListMaterialsFilaments(w http.ResponseWriter, r *http.Request) {
+func ListMaterialsFilamentsVariants(w http.ResponseWriter, r *http.Request) {}
 
-}
-
-func ListMaterialsFilamentsVariants(w http.ResponseWriter, r *http.Request) {
-
-}
+    

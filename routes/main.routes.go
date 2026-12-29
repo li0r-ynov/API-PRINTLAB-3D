@@ -10,7 +10,7 @@ func MainRouter() *http.ServeMux {
 	mux := http.NewServeMux()
 
 	// Fichiers statiques
-	fs := http.FileServer(http.Dir("assets"))
+	fs := http.FileServer(http.Dir("static"))
 	mux.Handle("GET /static/", http.StripPrefix("/static/", fs))
 
 	// Page d'accueil

@@ -1,17 +1,48 @@
-{{define "catalogue"}}
+﻿{{define "catalogue"}}
 <!doctype html>
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Catalogue Printlab</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <title>Catalogue des marques — PrintLab 3D</title>
   </head>
   <body>
     <h1>Catalogue des marques</h1>
-    <h2>Nombre de marques : {{.Count}}</h2>
-    {{range .Brands}}
-    <h3>{{.Name}}</h3>
-    {{end}}
+    <form>
+      <label for="recherche-marque">Rechercher :</label>
+      <input
+        type="text"
+        id="recherche-marque"
+        name="recherche"
+        placeholder="Marque ou filament (ex : Bambu Lab, PLA Basic, PETG...)"
+      />
+      <button type="submit">Rechercher</button>
+    </form>
+
+    <form>
+      <label for="filtre-materiau">Filtrer par matériau :</label>
+      <select id="filtre-materiau" name="materiau">
+        <option value="">Tous les matériaux</option>
+        <option value="PLA">PLA</option>
+        <option value="PETG">PETG</option>
+        <option value="ABS">ABS</option>
+        <option value="TPU">TPU</option>
+        <option value="ASA">ASA</option>
+        <option value="PA">PA (Nylon)</option>
+      </select>
+      <button type="submit">Filtrer</button>
+    </form>
+    <p>{{.Count}} marques référencées</p>
+    <ul>
+      {{range .Brands}}
+      <li>
+        <a href="/marques/{{.Slug}}">{{.Name}}</a> — {{.MaterialCount}} matières
+      </li>
+      {{else}}
+      <li>Aucune marque disponible.</li>
+      {{end}}
+    </ul>
   </body>
 </html>
 {{end}}

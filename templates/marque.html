@@ -1,0 +1,20 @@
+﻿{{define "marque"}}
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <title>{{.Name}} — PrintLab</title>
+  </head>
+  <body>
+    <nav><a href="/catalogue">← Toutes les marques</a></nav>
+    <main>
+      <p>MARQUE / {{.Origin}}</p>
+      <h1>{{.Name}}</h1>
+      <p>{{.MaterialCount}} matières référencées</p>
+      <p>Les matières de cette marque seront affichées ici.</p>
+    </main>
+  </body>
+</html>
+{{end}}
