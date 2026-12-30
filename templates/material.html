@@ -14,7 +14,9 @@
       {{range .Filaments}}
       <li>
         <h2>{{.Name}}</h2>
-        <p>{{.Variants}} variantes disponibles</p>
+        <a href="/marques/{{$.BrandSlug}}/{{$.Material.Material}}/{{.Slug}}">
+          {{.Name}}
+        </a>
       </li>
       {{end}}
     </ul>
