@@ -20,6 +20,7 @@ func MainRouter() *http.ServeMux {
 	MarquesRoutes(mux)
 	ComparateurRoutes(mux)
 	CatalogueRoutes(mux)
+	GuideRoutes(mux)
 
 	// Page 404
 	mux.HandleFunc("/", controllers.NotFound)

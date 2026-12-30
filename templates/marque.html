@@ -13,7 +13,15 @@
       <p>MARQUE / {{.Origin}}</p>
       <h1>{{.Name}}</h1>
       <p>{{.MaterialCount}} matières référencées</p>
-      <p>Les matières de cette marque seront affichées ici.</p>
+      <section>
+        <h2>Matériaux disponibles</h2>
+        {{range .Materials}}
+        <article>
+          <a href="/marques/{{$.slug}}/{{.slug}}">{{.material}}</a>
+          <p>{{.FilamentCount}} filaments référencés</p>
+        </article>
+        {{end}}
+      </section>
     </main>
   </body>
 </html>

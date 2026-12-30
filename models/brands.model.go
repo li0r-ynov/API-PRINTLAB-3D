@@ -16,9 +16,7 @@ type BrandDetail struct {
 }
 
 type BrandMaterial struct {
-	ID            string `json:"id"`
 	Material      string `json:"material"`
 	Slug          string `json:"slug"`
 	FilamentCount int    `json:"filament_count"`
-	Path          string `json:"path"`
 }
