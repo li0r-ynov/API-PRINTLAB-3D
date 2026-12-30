@@ -8,6 +8,7 @@
     <title>{{.MaterialData.Material}} - Printlab 3D</title>
   </head>
   <body>
+    <a href="/marques/{{.BrandSlug}}">← Retour à la marque</a>
     <h1>Les filaments {{.MaterialData.Material}}</h1>
     <p>{{len .MaterialData.Filaments}} filaments référencés</p>
     <ul>
@@ -19,6 +20,7 @@
         >
           {{.Name}}
         </a>
+        <p>{{.Variants}} variantes disponibles</p>
       </li>
       {{end}}
     </ul>
