@@ -5,16 +5,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="/static/css/style.css" />
-    <title>{{.Material}} - Printlab 3D</title>
+    <title>{{.MaterialData.Material}} - Printlab 3D</title>
   </head>
   <body>
-    <h1>Les filaments {{.Material}}</h1>
-    <p>{{len .Filaments}} filaments référencés</p>
+    <h1>Les filaments {{.MaterialData.Material}}</h1>
+    <p>{{len .MaterialData.Filaments}} filaments référencés</p>
     <ul>
-      {{range .Filaments}}
+      {{range .MaterialData.Filaments}}
       <li>
         <h2>{{.Name}}</h2>
-        <a href="/marques/{{$.BrandSlug}}/{{$.Material.Material}}/{{.Slug}}">
+        <a href="/marques/{{$.BrandSlug}}/{{$.MaterialData.Material}}/{{.Slug}}">
           {{.Name}}
         </a>
       </li>

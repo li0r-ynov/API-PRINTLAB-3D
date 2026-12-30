@@ -37,8 +37,11 @@ func ListMaterials(w http.ResponseWriter, r *http.Request) {
 		helpers.RenderError(w, http.StatusInternalServerError, "Impossible de charger cette matière")
 		return
 	}
-
-	helpers.Render(w, http.StatusOK, "material", materialDetail)
+	pageData := models.MaterialPage{
+		BrandSlug: slug,
+		MaterialData:  materialDetail,
+	}
+	helpers.Render(w, http.StatusOK, "material", pageData)
 }
 
 func ListMaterialsFilaments(w http.ResponseWriter, r *http.Request) {
