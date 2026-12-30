@@ -48,7 +48,9 @@
     <ul>
       {{range .Brands}}
       <li>
-        <a href="/marques/{{.Slug}}">{{.Name}}</a> — {{.MaterialCount}} matières
+        <a href="/marques/{{.Slug}}">{{.Name}}</a> — {{.MaterialCount}} {{if eq
+        .MaterialCount 0}} matériau {{else if eq .MaterialCount 1}} matériau
+        {{else}} matériaux {{end}}
       </li>
       {{else}}
       <li>Aucune marque disponible.</li>
