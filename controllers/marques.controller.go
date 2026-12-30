@@ -60,5 +60,20 @@ func ListMaterialsFilaments(w http.ResponseWriter, r *http.Request) {
 }
 
 func ListMaterialsFilamentsVariants(w http.ResponseWriter, r *http.Request) {
+	slug := r.PathValue("slug")
+	material := r.PathValue("material")
+	filament := r.PathValue("filament")
+	variant := r.PathValue("variant")
 
+	variantDetail, err := services.GetFilamentDetailByBrandsByTypeByVariant(slug, material, filament, variant)
+	if errors.Is(err, models.ErrNotFound) {
+		helpers.RenderError(w, http.StatusNotFound, "Cette variante est introuvable.")
+		return
+	}
+	if err != nil {
+		helpers.RenderError(w, http.StatusInternalServerError, "Impossible de charger cette variante.")
+		return
+	}
+
+	helpers.Render(w, http.StatusOK, "variant", variantDetail)
 }
