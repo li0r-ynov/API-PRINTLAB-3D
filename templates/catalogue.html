@@ -25,9 +25,11 @@
       <select id="filtre-materiau" name="materiau">
         <option value="">Tous les matériaux</option>
 
-        {{range .Filaments}}
-        <option value="{{.Slug}}">{{.Name}}</option>
-        {{end}}
+        <option value="PLA">PLA</option>
+        <option value="PETG">PETG</option>
+        <option value="ABS">ABS</option>
+        <option value="ASA">ASA</option>
+        <option value="TPU">TPU</option>
       </select>
 
       <label for="filtre-marque">Filtrer par marque :</label>

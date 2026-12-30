@@ -12,13 +12,16 @@
     <main>
       <p>MARQUE / {{.Origin}}</p>
       <h1>{{.Name}}</h1>
-      <p>{{.MaterialCount}} matières référencées</p>
+      <p>{{len .Materials}} types de matériaux</p>
       <section>
         <h2>Matériaux disponibles</h2>
         {{range .Materials}}
         <article>
-          <a href="/marques/{{$.slug}}/{{.slug}}">{{.material}}</a>
-          <p>{{.FilamentCount}} filaments référencés</p>
+          <a href="/marques/{{$.Slug}}/{{.Slug}}">{{.Material}}</a>
+          <p>
+            {{.FilamentCount}} {{if eq .FilamentCount 1}} filament référencé
+            {{else}} filaments référencés {{end}}
+          </p>
         </article>
         {{end}}
       </section>
