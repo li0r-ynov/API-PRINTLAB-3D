@@ -29,11 +29,11 @@ func ListMaterials(w http.ResponseWriter, r *http.Request) {
 	material := r.PathValue("material")
 
 	materialDetail, err := services.GetFilamentDetailByBrands(slug, material)
-	if errors.Is(err, models.ErrNotFound){
+	if errors.Is(err, models.ErrNotFound) {
 		helpers.RenderError(w, http.StatusNotFound, "Cette matière est introuvable.")
 		return
 	}
-	if err != nil{
+	if err != nil {
 		helpers.RenderError(w, http.StatusInternalServerError, "Impossible de charger cette matière")
 		return
 	}
@@ -41,8 +41,24 @@ func ListMaterials(w http.ResponseWriter, r *http.Request) {
 	helpers.Render(w, http.StatusOK, "material", materialDetail)
 }
 
-func ListMaterialsFilaments(w http.ResponseWriter, r *http.Request) {}
+func ListMaterialsFilaments(w http.ResponseWriter, r *http.Request) {
+	slug := r.PathValue("slug")
+	material := r.PathValue("material")
+	filament := r.PathValue("filament")
 
-func ListMaterialsFilamentsVariants(w http.ResponseWriter, r *http.Request) {}
+	filamentDetail, err := services.GetFilamentDetailByBrandsByType(slug, material, filament)
+	if errors.Is(err, models.ErrNotFound) {
+		helpers.RenderError(w, http.StatusNotFound, "Ce filament est introuvable.")
+		return
+	}
+	if err != nil {
+		helpers.RenderError(w, http.StatusInternalServerError, "Impossible de charger ce filament")
+		return
+	}
 
-    
+	helpers.Render(w, http.StatusOK, "filament", filamentDetail)
+}
+
+func ListMaterialsFilamentsVariants(w http.ResponseWriter, r *http.Request) {
+
+}
