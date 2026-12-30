@@ -5,7 +5,7 @@ import (
 	"printlab/models"
 )
 
-func GetBrands() (models.Brands, error) {
+func GetAllBrands() (models.Brands, error) {
 	brands, err := api.GetAllBrands()
 
 	return brands, err

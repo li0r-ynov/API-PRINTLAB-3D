@@ -1,0 +1,91 @@
+{
+    "name": "Bambu Lab",
+    "slug": "bambu_lab",
+    "materials": [
+        {
+            "id": "4a487d4e-c785-5813-aa93-227dca8103c3",
+            "material": "ABS",
+            "slug": "ABS",
+            "filament_count": 2,
+            "path": "materials/ABS/index.json"
+        },
+        {
+            "id": "d992b83e-05d0-5318-bc4d-83b723827467",
+            "material": "ASA",
+            "slug": "ASA",
+            "filament_count": 4,
+            "path": "materials/ASA/index.json"
+        },
+        {
+            "id": "242f91df-4acb-5c83-8a98-899926155d97",
+            "material": "PA12",
+            "slug": "PA12",
+            "filament_count": 1,
+            "path": "materials/PA12/index.json"
+        },
+        {
+            "id": "8a008115-59ab-54af-9df7-6f30a81ec23e",
+            "material": "PA6",
+            "slug": "PA6",
+            "filament_count": 3,
+            "path": "materials/PA6/index.json"
+        },
+        {
+            "id": "3c66bb50-3818-5be5-b6fc-0bce4df2421c",
+            "material": "PC",
+            "slug": "PC",
+            "filament_count": 2,
+            "path": "materials/PC/index.json"
+        },
+        {
+            "id": "214ffd29-fbe4-5272-9e6a-2c2d617b18be",
+            "material": "PET",
+            "slug": "PET",
+            "filament_count": 1,
+            "path": "materials/PET/index.json"
+        },
+        {
+            "id": "0738418c-f15b-502c-93a3-ef8286a0d52e",
+            "material": "PETG",
+            "slug": "PETG",
+            "filament_count": 5,
+            "path": "materials/PETG/index.json"
+        },
+        {
+            "id": "2c3d268f-2e94-5fdd-b6e8-692daa32fceb",
+            "material": "PLA",
+            "slug": "PLA",
+            "filament_count": 20,
+            "path": "materials/PLA/index.json"
+        },
+        {
+            "id": "29fbfe79-5de9-5201-bdfc-12a4e501c405",
+            "material": "PPA",
+            "slug": "PPA",
+            "filament_count": 1,
+            "path": "materials/PPA/index.json"
+        },
+        {
+            "id": "a2005049-496b-5948-aea1-f83f814729a1",
+            "material": "PPS",
+            "slug": "PPS",
+            "filament_count": 1,
+            "path": "materials/PPS/index.json"
+        },
+        {
+            "id": "a923977b-21a4-54ea-9ec9-762cd02507f4",
+            "material": "PVA",
+            "slug": "PVA",
+            "filament_count": 5,
+            "path": "materials/PVA/index.json"
+        },
+        {
+            "id": "1ca9d27c-0035-5678-baac-7014eec1c8e4",
+            "material": "TPU",
+            "slug": "TPU",
+            "filament_count": 5,
+            "path": "materials/TPU/index.json"
+        }
+    ],
+    "logo_slug": "Bambu Lab_logo_png_778076ec.png"
+}

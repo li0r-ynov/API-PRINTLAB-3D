@@ -24,14 +24,23 @@
       <label for="filtre-materiau">Filtrer par matériau :</label>
       <select id="filtre-materiau" name="materiau">
         <option value="">Tous les matériaux</option>
-        <option value="PLA">PLA</option>
-        <option value="PETG">PETG</option>
-        <option value="ABS">ABS</option>
-        <option value="TPU">TPU</option>
-        <option value="ASA">ASA</option>
-        <option value="PA">PA (Nylon)</option>
+
+        {{range .Filaments}}
+        <option value="{{.Slug}}">{{.Name}}</option>
+        {{end}}
       </select>
-      <button type="submit">Filtrer</button>
+
+      <label for="filtre-marque">Filtrer par marque :</label>
+      <select id="filtre-marque" name="marque">
+        <option value="">Toutes les marques</option>
+
+        {{range .Brands}}
+        <option value="{{.Slug}}">{{.Name}}</option>
+        {{end}}
+      </select>
+
+      <button type="submit">Appliquer les filtres</button>
+      <button type="reset">Réinitialiser</button>
     </form>
     <p>{{.Count}} marques référencées</p>
     <ul>

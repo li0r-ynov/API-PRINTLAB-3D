@@ -63,8 +63,8 @@ func GetAllBrands() (models.Brands, error) {
 	return brands, nil
 }
 
-func GetAllFilaments() ([]models.Filament, error) {
-	var filaments []models.Filament
+func GetAllMaterials() ([]models.Material, error) {
+	var material []models.Material
 
 	brands, err := GetAllBrands()
 	if err != nil {
@@ -79,8 +79,13 @@ func GetAllFilaments() ([]models.Filament, error) {
 		}
 	}
 
-	return filaments, nil
+	return material, nil
 }
+
+func GetAllBrandsFilaments() (models.Filament, error){
+
+}
+
 func GetBrandsDetail(brandPath string) (models.BrandDetail, error) {
 	var brandsName models.BrandDetail
 	err := get(fmt.Sprintf("/api/v1/brands/%s/index.json", brandPath), &brandsName)

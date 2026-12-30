@@ -25,3 +25,6 @@ type VariantName struct {
 	Slug      string `json:"slug"`
 	SizeCount int    `json:"size_count"`
 }
+
+
+
