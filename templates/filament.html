@@ -1,14 +1,41 @@
 {{define "filament"}}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="/static/css/style.css" />
-    <title>{{.filament}} - printlab 3D</title>
-</head>
-<body>
-    
-</body>
+    <title>{{.FilamentData.Name}} - printlab 3D</title>
+  </head>
+  <body>
+    <h1>Le filament {{.FilamentData.Name}}</h1>
+    <p>Ce filament est un matériau de type {{.FilamentData.Material}}.</p>
+    <a href="/marques/{{$.BrandSlug}}/{{.MaterialSlug}}"
+      >← Retour au matériau</a
+    >
+    <h2>Caractéristiques techniques</h2>
+    <ul>
+      <li>Densité : {{.FilamentData.Density}} g/cm³</li>
+      <li>
+        Température d'impression : {{.FilamentData.MinTemperature}}°C à
+        {{.FilamentData.MaxTemperature}} °C
+      </li>
+      <li>
+        Température du plateau : {{.FilamentData.MinBedTemperature}}°C à
+        {{.FilamentData.MaxBedTemperature}} °C
+      </li>
+    </ul>
+    <h2>Variantes disponibles</h2>
+    <ul>
+      {{range .FilamentData.Variants}}
+      <li>
+        {{.Name}}
+        {{.ColorHex}}
+        {{.Slug}}
+        {{.SizeCount}}
+      </li>
+      {{end}}
+    </ul>
+  </body>
 </html>
 {{end}}

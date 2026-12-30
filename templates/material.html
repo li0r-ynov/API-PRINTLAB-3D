@@ -14,7 +14,9 @@
       {{range .MaterialData.Filaments}}
       <li>
         <h2>{{.Name}}</h2>
-        <a href="/marques/{{$.BrandSlug}}/{{$.MaterialData.Material}}/{{.Slug}}">
+        <a
+          href="/marques/{{$.BrandSlug}}/{{$.MaterialData.Material}}/{{.Slug}}"
+        >
           {{.Name}}
         </a>
       </li>

@@ -38,8 +38,8 @@ func ListMaterials(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	pageData := models.MaterialPage{
-		BrandSlug: slug,
-		MaterialData:  materialDetail,
+		BrandSlug:    slug,
+		MaterialData: materialDetail,
 	}
 	helpers.Render(w, http.StatusOK, "material", pageData)
 }
@@ -58,8 +58,13 @@ func ListMaterialsFilaments(w http.ResponseWriter, r *http.Request) {
 		helpers.RenderError(w, http.StatusInternalServerError, "Impossible de charger ce filament")
 		return
 	}
-
-	helpers.Render(w, http.StatusOK, "filament", filamentDetail)
+	pageData := models.FilamentPage{
+		BrandSlug:    slug,
+		MaterialSlug: material,
+		FilamentSlug: filament,
+		FilamentData: filamentDetail,
+	}
+	helpers.Render(w, http.StatusOK, "filament", pageData)
 }
 
 func ListMaterialsFilamentsVariants(w http.ResponseWriter, r *http.Request) {
