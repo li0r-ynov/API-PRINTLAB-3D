@@ -91,8 +91,20 @@ func GetAllMaterials() ([]models.Material, error) {
 	return materials, nil
 }
 
-func GetAllBrandsFilaments() (models.Filament, error) {
+func GetAllBrandsFilaments() ([]models.Filament, error) {
+	var filaments []models.Filament
 
+	materials, err := GetAllMaterials()
+	if err != nil {
+		return nil, err
+	}
+
+	for _, material := range materials {
+		for _, filament := range material.Filaments {
+			filaments = append(filaments, filament)
+		}
+	}
+	return filaments, err
 }
 
 func GetBrandsDetail(brandPath string) (models.BrandDetail, error) {
