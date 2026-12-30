@@ -24,7 +24,22 @@ func ListBrands(w http.ResponseWriter, r *http.Request) {
 	helpers.Render(w, http.StatusOK, "marque", brand)
 }
 
-func ListMaterials(w http.ResponseWriter, r *http.Request) {}
+func ListMaterials(w http.ResponseWriter, r *http.Request) {
+	slug := r.PathValue("slug")
+	material := r.PathValue("material")
+
+	materialDetail, err := services.GetFilamentDetailByBrands(slug, material)
+	if errors.Is(err, models.ErrNotFound){
+		helpers.RenderError(w, http.StatusNotFound, "Cette matière est introuvable.")
+		return
+	}
+	if err != nil{
+		helpers.RenderError(w, http.StatusInternalServerError, "Impossible de charger cette matière")
+		return
+	}
+
+	helpers.Render(w, http.StatusOK, "material", materialDetail)
+}
 
 func ListMaterialsFilaments(w http.ResponseWriter, r *http.Request) {}
 
