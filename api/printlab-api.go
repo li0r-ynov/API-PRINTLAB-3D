@@ -10,7 +10,6 @@ import (
 
 const baseURL = "https://api.openfilamentdatabase.org"
 
-
 var client = &http.Client{
 	Timeout: 5 * time.Second,
 }
@@ -64,7 +63,7 @@ func GetAllBrands() (models.Brands, error) {
 }
 
 func GetAllMaterials() ([]models.Material, error) {
-	var material []models.Material
+	var materials []models.Material
 
 	brands, err := GetAllBrands()
 	if err != nil {
@@ -73,16 +72,26 @@ func GetAllMaterials() ([]models.Material, error) {
 
 	for _, brand := range brands.Brands {
 		brandDetail, err := GetBrandsDetail(brand.Slug)
-		fmt.Printf("%+v\n", brandDetail)
 		if err != nil {
 			return nil, err
 		}
+
+		fmt.Printf("%+v\n", brandDetail)
+
+		for _, material := range brandDetail.Materials {
+			materialDetail, err := GetFilamentDetailByBrands(brand.Slug, material.Slug)
+			if err != nil {
+				return nil, err
+			}
+
+			materials = append(materials, materialDetail)
+		}
 	}
 
-	return material, nil
+	return materials, nil
 }
 
-func GetAllBrandsFilaments() (models.Filament, error){
+func GetAllBrandsFilaments() (models.Filament, error) {
 
 }
 
