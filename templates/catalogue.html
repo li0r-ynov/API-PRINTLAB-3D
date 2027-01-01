@@ -9,7 +9,7 @@
   </head>
   <body>
     <h1>Catalogue des marques</h1>
-    <form>
+    <form method="GET" action="/catalogue">
       <label for="recherche-marque">Rechercher :</label>
       <input
         type="text"
@@ -17,14 +17,12 @@
         name="recherche"
         placeholder="Marque ou filament (ex : Bambu Lab, PLA Basic, PETG...)"
       />
-      <button type="submit">Rechercher</button>
-    </form>
 
-    <form>
+      <button type="submit">Rechercher</button>
+
       <label for="filtre-materiau">Filtrer par matériau :</label>
       <select id="filtre-materiau" name="materiau">
         <option value="">Tous les matériaux</option>
-
         <option value="PLA">PLA</option>
         <option value="PETG">PETG</option>
         <option value="ABS">ABS</option>
@@ -35,7 +33,6 @@
       <label for="filtre-marque">Filtrer par marque :</label>
       <select id="filtre-marque" name="marque">
         <option value="">Toutes les marques</option>
-
         {{range .Brands}}
         <option value="{{.Slug}}">{{.Name}}</option>
         {{end}}

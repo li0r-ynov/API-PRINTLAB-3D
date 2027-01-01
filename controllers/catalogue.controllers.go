@@ -4,15 +4,33 @@ import (
 	"net/http"
 	"printlab/helpers"
 	"printlab/services"
+	"printlab/models"
 )
 
 func Catalogue(w http.ResponseWriter, r *http.Request) {
-	brands, err := services.GetAllBrands()
+	query := r.URL.Query()
 	
+	materiau := query.Get("materiau")
+	marque := query.Get("marque")
+	recherche := query.Get("recherche")
+	
+	brands, err := services.GetAllBrands()
+
 	if err != nil {
 		helpers.RenderError(w, http.StatusInternalServerError, "Erreur interne du serveur")
 		return 
 	}
-	helpers.Render(w, http.StatusOK, "catalogue", brands)
+
+	filteredBrands := []models.BrandDetail{}
+
+	for _, brand := range brands.Brands{
+		if marque == "" || marque == brand.Slug {
+			filteredBrands = append(filteredBrands, brand)
+		}
+	}
+
+	
+	helpers.Render(w, http.StatusOK, "catalogue", filteredBrands)
+
 	
 }
